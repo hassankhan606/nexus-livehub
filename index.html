@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-field="home">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — The Knowledge Hub of 5 Fields</title>
+<meta name="description" content="An interactive knowledge hub exploring Internet & Web, AI, Healthcare & Biotech, Space, and Energy — powered by live public data.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="pages/internet-web.html">Internet & Web</a></li>
+    <li><a href="pages/ai.html">AI</a></li>
+    <li><a href="pages/healthcare.html">Healthcare & Biotech</a></li>
+    <li><a href="pages/space.html">Space</a></li>
+    <li><a href="pages/energy.html">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="eyebrow">Knowledge Hub · v2.0 · Live Data</div>
+    <h1 class="hero-title reveal">Five fields.<br>One <span class="grad-text">living encyclopedia</span>.</h1>
+    <p class="hero-sub reveal">NEXUS is a deeper, faster, friendlier way to understand the forces shaping the next century — <strong>Internet & Web</strong>, <strong>Artificial Intelligence</strong>, <strong>Healthcare & Biotech</strong>, <strong>Space</strong>, and <strong>Energy</strong>. Real-time data, interactive explainers, quizzes, and a 3D world for every field.</p>
+    <div class="hero-actions reveal">
+      <a href="#fields" class="btn btn-primary">Explore the fields ↓</a>
+      <a href="#stats" class="btn btn-ghost">See live data</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div><strong id="statArticles">6M+</strong><span>Wikipedia articles linked</span></div>
+      <div><strong>5</strong><span>Deep-dive worlds</span></div>
+      <div><strong id="statApis">18</strong><span>Live data sources</span></div>
+      <div><strong>∞</strong><span>Things to learn</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== FIELD CARDS ===================== -->
+<section class="section" id="fields">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Choose your world</div>
+      <h2>Step into a field</h2>
+      <p>Each field has its own 3D-styled universe — distinct colors, motion, live dashboards, glossaries, timelines, and quizzes. Click a card and the whole site transforms.</p>
+    </div>
+    <div class="grid grid-3" id="fieldGrid">
+      <!-- Cards injected via JS for hover-driven theme preview -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIVE FEED STRIP ===================== -->
+<section class="section" id="stats" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Right now, across the world</div>
+      <h2>Live snapshots from the real world</h2>
+      <p>These widgets pull live data directly from public APIs — no mock data. Refresh anytime.</p>
+    </div>
+    <div class="grid grid-4" id="liveStrip">
+      <div class="card reveal">
+        <div class="tag">🛰️ Space</div>
+        <h3 class="mt-2" style="font-size:1.1rem;">ISS Location</h3>
+        <div id="issWidget" class="mt-2"><div class="skeleton skel-line w80"></div><div class="skeleton skel-line w60"></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">💻 Web</div>
+        <h3 class="mt-2" style="font-size:1.1rem;">Top Hacker News Story</h3>
+        <div id="hnWidget" class="mt-2"><div class="skeleton skel-line w80"></div><div class="skeleton skel-line w60"></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">⚡ Energy</div>
+        <h3 class="mt-2" style="font-size:1.1rem;">UK Grid Carbon Intensity</h3>
+        <div id="carbonWidget" class="mt-2"><div class="skeleton skel-line w80"></div><div class="skeleton skel-line w60"></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">🧬 Health</div>
+        <h3 class="mt-2" style="font-size:1.1rem;">Global Health Snapshot</h3>
+        <div id="healthWidget" class="mt-2"><div class="skeleton skel-line w80"></div><div class="skeleton skel-line w60"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY NEXUS ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why NEXUS</div>
+      <h2>Built to be the last tab you close</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal">
+        <div style="font-size:2rem;">🎮</div>
+        <h3 class="mt-2" style="font-size:1.05rem;">Interactive, not static</h3>
+        <p class="text-dim mt-1" style="font-size:.9rem;">Live dashboards, quizzes, calculators and explorable diagrams replace walls of text.</p>
+      </div>
+      <div class="card reveal">
+        <div style="font-size:2rem;">🌍</div>
+        <h3 class="mt-2" style="font-size:1.05rem;">Real data, always fresh</h3>
+        <p class="text-dim mt-1" style="font-size:.9rem;">Connected to NASA, Wikipedia, openFDA, Launch Library, Carbon Intensity, and more.</p>
+      </div>
+      <div class="card reveal">
+        <div style="font-size:2rem;">🎨</div>
+        <h3 class="mt-2" style="font-size:1.05rem;">A theme for every field</h3>
+        <p class="text-dim mt-1" style="font-size:.9rem;">Each world has its own 3D color identity, fonts, and motion — light & dark modes throughout.</p>
+      </div>
+      <div class="card reveal">
+        <div style="font-size:2rem;">📱</div>
+        <h3 class="mt-2" style="font-size:1.05rem;">Works everywhere</h3>
+        <p class="text-dim mt-1" style="font-size:.9rem;">Fully responsive — phone, tablet, laptop. Saved articles sync across the whole site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SAVED ARTICLES ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="card glass reveal" style="padding:32px;">
+      <div class="flex-between">
+        <div>
+          <div class="eyebrow">Your library</div>
+          <h2 style="font-size:1.6rem;">Saved Articles</h2>
+        </div>
+        <span class="tag">🔖 localStorage</span>
+      </div>
+      <div id="bookmarkList" class="mt-3" style="display:grid;gap:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS</h4>
+        <p style="max-width:240px;">A living, breathing encyclopedia for the five fields shaping tomorrow.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="pages/internet-web.html">Internet & Web</a>
+        <a href="pages/ai.html">Artificial Intelligence</a>
+        <a href="pages/healthcare.html">Healthcare & Biotech</a>
+        <a href="pages/space.html">Space</a>
+        <a href="pages/energy.html">Energy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Data Sources</h4>
+        <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>
+        <a href="https://api.nasa.gov" target="_blank" rel="noopener">NASA Open APIs</a>
+        <a href="https://disease.sh" target="_blank" rel="noopener">disease.sh</a>
+        <a href="https://carbonintensity.org.uk" target="_blank" rel="noopener">Carbon Intensity API</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub. Built for learning, not profit.</span>
+      <span>Live data via public free APIs · No tracking · No ads</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

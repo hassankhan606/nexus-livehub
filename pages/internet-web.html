@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-field="web">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet & Web — NEXUS Knowledge Hub</title>
+<meta name="description" content="Explore how the internet and web work, live tech news, networking concepts, and interactive tools.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/internet-web.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="internet-web.html" class="active">Internet & Web</a></li>
+    <li><a href="ai.html">AI</a></li>
+    <li><a href="healthcare.html">Healthcare & Biotech</a></li>
+    <li><a href="space.html">Space</a></li>
+    <li><a href="energy.html">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="field-hero">
+  <div class="fh-bg cyber-grid">
+    <div class="cyber-orb" style="top:-60px; right:10%;"></div>
+    <div class="cyber-orb" style="bottom:-100px; left:5%; background:radial-gradient(circle,var(--accent-2),transparent 70%);"></div>
+  </div>
+  <div class="container fh-inner">
+    <div class="eyebrow reveal">🌐 World 1 of 5 · Internet & Web</div>
+    <h1 class="field-tagline reveal">The <span class="hl">invisible machine</span> behind everything you click.</h1>
+    <p class="reveal" style="max-width:680px; color:var(--text-dim); font-size:1.05rem; line-height:1.75;">
+      Every webpage, message, and video call is the result of billions of tiny packets racing across cables, satellites,
+      and routers in milliseconds. This world covers networking fundamentals, how browsers and servers talk,
+      cybersecurity basics, and the future of the web — Web3, APIs, and beyond. All with live data from the web itself.
+    </p>
+    <div class="hero-actions reveal mt-3">
+      <a href="#how-it-works" class="btn btn-primary">How the Internet Works ↓</a>
+      <a href="#quiz" class="btn btn-ghost">Take the quiz 🎯</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SUBNAV ===================== -->
+<nav class="subnav container scrollbar-thin">
+  <a href="#how-it-works">How it Works</a>
+  <a href="#live-pulse">Live Pulse</a>
+  <a href="#explorer">Topic Explorer</a>
+  <a href="#tools">Tools</a>
+  <a href="#status-codes">HTTP Status Codes</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#timeline">History Timeline</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- ===================== HOW THE INTERNET WORKS ===================== -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Fundamentals</div>
+      <h2>How a webpage actually loads</h2>
+      <p>When you type a URL and hit enter, here's the journey your request takes — in under a second.</p>
+    </div>
+
+    <div class="card reveal mt-2">
+      <div class="packet-diagram">
+        <div class="packet-node" title="Your Device">💻</div>
+        <div class="packet-node" title="DNS Resolver">🗂️</div>
+        <div class="packet-node" title="Web Server">🖥️</div>
+        <div class="packet-node" title="Back to You">📦</div>
+        <div class="packet-line"></div>
+        <div class="packet" style="animation-delay:0s;"></div>
+        <div class="packet" style="animation-delay:1.5s;"></div>
+      </div>
+      <div class="grid grid-4 mt-3">
+        <div>
+          <div class="tag">1. DNS Lookup</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Your browser asks a DNS resolver to translate "example.com" into an IP address like 93.184.216.34.</p>
+        </div>
+        <div>
+          <div class="tag">2. TCP/TLS Handshake</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Your device and the server agree on a secure connection (HTTPS) before any data is exchanged.</p>
+        </div>
+        <div>
+          <div class="tag">3. HTTP Request</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Your browser sends a request — "GET me the homepage" — and the server processes it.</p>
+        </div>
+        <div>
+          <div class="tag">4. Render</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">HTML, CSS and JS arrive and your browser paints pixels — usually in under 200ms.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-3">
+      <div class="card reveal">
+        <h3 style="font-size:1.1rem;">📡 The OSI Model — 7 Layers</h3>
+        <p class="text-dim mt-1" style="font-size:.88rem;">A conceptual map of how networking works, layer by layer, from physical cables to the apps you use.</p>
+        <div class="mt-2" style="display:grid; gap:6px;">
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">7</span><div><h4 style="margin:0;">Application</h4><span class="feed-meta">HTTP, FTP, SMTP — what apps use</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">6</span><div><h4 style="margin:0;">Presentation</h4><span class="feed-meta">Encryption, compression, formatting</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">5</span><div><h4 style="margin:0;">Session</h4><span class="feed-meta">Managing connections between apps</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">4</span><div><h4 style="margin:0;">Transport</h4><span class="feed-meta">TCP/UDP — reliable delivery</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">3</span><div><h4 style="margin:0;">Network</h4><span class="feed-meta">IP addressing & routing</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">2</span><div><h4 style="margin:0;">Data Link</h4><span class="feed-meta">MAC addresses, switches</span></div></div>
+          <div class="feed-item" style="padding:10px 14px;"><span class="feed-rank" style="font-size:1rem;">1</span><div><h4 style="margin:0;">Physical</h4><span class="feed-meta">Cables, fiber, radio waves</span></div></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3 style="font-size:1.1rem;">🔐 Anatomy of a Secure Connection</h3>
+        <p class="text-dim mt-1" style="font-size:.88rem;">A look at what HTTPS actually does behind that padlock icon.</p>
+        <div class="terminal mt-2">
+          <div class="terminal-bar"><span></span><span></span><span></span></div>
+          <div class="terminal-body">
+<span class="c-comment">// TLS Handshake (simplified)</span><br>
+<span class="c-fn">client</span>.<span class="c-key">hello</span>() <span class="c-comment">→ supported ciphers</span><br>
+<span class="c-fn">server</span>.<span class="c-key">hello</span>() <span class="c-comment">→ certificate + chosen cipher</span><br>
+<span class="c-fn">client</span>.<span class="c-key">verify</span>(<span class="c-str">"cert valid?"</span>)<br>
+<span class="c-fn">both</span>.<span class="c-key">deriveSessionKey</span>()<br>
+<span class="c-comment">// 🔒 Encrypted channel established</span><br>
+<span class="c-fn">browser</span>.<span class="c-key">send</span>(<span class="c-str">"GET /index.html"</span>)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIVE PULSE ===================== -->
+<section class="section" id="live-pulse" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live from the Web</div>
+      <h2>The internet's pulse, right now</h2>
+      <p>Real-time data pulled live from Hacker News, GitHub, and IP geolocation services.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="flex-between">
+          <h3 style="font-size:1.1rem;">🔥 Top Stories — Hacker News</h3>
+          <button class="btn btn-ghost btn-sm" onclick="loadHNFeed()">↻ Refresh</button>
+        </div>
+        <div id="hnFeed" class="mt-2" style="display:grid; gap:10px;">
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-card"></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="flex-between">
+          <h3 style="font-size:1.1rem;">⭐ Trending on GitHub</h3>
+          <button class="btn btn-ghost btn-sm" onclick="loadGitHubFeed()">↻ Refresh</button>
+        </div>
+        <div id="ghFeed" class="mt-2" style="display:grid; gap:10px;">
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal mt-3">
+      <h3 style="font-size:1.1rem;">🌍 How the Web Sees You</h3>
+      <p class="text-dim mt-1" style="font-size:.88rem;">Your connection reveals more than you'd think — here's what a server can tell about you from your IP alone (this stays in your browser, nothing is stored).</p>
+      <div id="ipInfo" class="grid grid-4 mt-2">
+        <div class="skeleton skel-line w60"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOPIC EXPLORER ===================== -->
+<section class="section" id="explorer">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dive Deeper</div>
+      <h2>Topic Explorer</h2>
+      <p>Click any topic to pull its live Wikipedia summary in a popup.</p>
+    </div>
+    <div class="grid grid-6" id="topicGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== TOOLS ===================== -->
+<section class="section" id="tools" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Hands-on</div>
+      <h2>Interactive Tools</h2>
+      <p>Try real networking concepts yourself.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="tool-box reveal">
+        <h3 style="font-size:1.05rem;" class="mt-1">📊 Bandwidth Calculator</h3>
+        <p class="text-dim mt-1" style="font-size:.85rem; margin-bottom:14px;">Estimate download time based on file size and connection speed.</p>
+        <label>File size (MB)</label>
+        <input type="number" id="bwSize" value="500" min="1">
+        <label>Connection speed (Mbps)</label>
+        <input type="number" id="bwSpeed" value="100" min="1">
+        <button class="btn btn-primary btn-sm" onclick="calcBandwidth()">Calculate</button>
+        <div id="bwResult" class="tool-result mt-2" style="display:none;"></div>
+      </div>
+
+      <div class="tool-box reveal">
+        <h3 style="font-size:1.05rem;" class="mt-1">🔑 Password Strength Lab</h3>
+        <p class="text-dim mt-1" style="font-size:.85rem; margin-bottom:14px;">Type a password to see entropy & crack-time estimates. Nothing is sent anywhere.</p>
+        <label>Try a password</label>
+        <input type="text" id="pwInput" placeholder="Type here..." oninput="checkPassword()">
+        <div id="pwResult" class="tool-result" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HTTP STATUS CODES ===================== -->
+<section class="section" id="status-codes">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Web Speak</div>
+      <h2>HTTP Status Codes, illustrated</h2>
+      <p>Every response your browser gets has a 3-digit code. Click one to see it explained — with a fun visual.</p>
+    </div>
+    <div class="status-grid" id="statusGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="section" id="glossary" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Speak the Language</div>
+      <h2>Glossary of Key Terms</h2>
+    </div>
+    <div id="glossaryList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">History</div>
+      <h2>Evolution of the Internet & Web</h2>
+    </div>
+    <div class="timeline" id="timelineList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section" id="quiz" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow center" style="justify-content:center;">Test Yourself</div>
+      <h2>Internet & Web Quiz</h2>
+      <p style="margin:0 auto;">5 questions. See how much you've absorbed.</p>
+    </div>
+    <div class="quiz-box reveal" style="max-width:640px; margin:0 auto;" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS — Internet & Web</h4>
+        <p style="max-width:240px;">Part of the NEXUS Knowledge Hub. Live data from Hacker News, GitHub & IP-API.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Other Worlds</h4>
+        <a href="ai.html">Artificial Intelligence</a>
+        <a href="healthcare.html">Healthcare & Biotech</a>
+        <a href="space.html">Space</a>
+        <a href="energy.html">Energy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Your Library</h4>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub</span>
+      <a href="../index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/internet-web.js"></script>
+</body>
+</html>

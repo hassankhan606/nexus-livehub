@@ -1,0 +1,139 @@
+/* ============================================================
+   ARTIFICIAL INTELLIGENCE — "NEURAL" THEME
+   Magenta / purple, neural network nodes, pulsing connections
+   ============================================================ */
+
+/* ---------------- NEURAL BACKGROUND ---------------- */
+.neural-bg{
+  position:absolute; inset:0; overflow:hidden;
+  background: radial-gradient(ellipse at 70% 20%, var(--accent-soft), transparent 60%);
+}
+.neural-node{
+  position:absolute; border-radius:50%; background:var(--field-grad);
+  box-shadow:0 0 24px var(--accent); animation: nodepulse 3s ease-in-out infinite;
+}
+@keyframes nodepulse{ 0%,100%{ opacity:.5; transform:scale(1);} 50%{ opacity:1; transform:scale(1.3);} }
+.neural-line{
+  position:absolute; height:1px; background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.35; animation: lineFlow 4s linear infinite;
+}
+@keyframes lineFlow{ 0%{opacity:0;} 50%{opacity:.5;} 100%{opacity:0;} }
+
+/* ---------------- NEURAL NETWORK DIAGRAM (interactive) ---------------- */
+.nn-diagram{
+  display:flex; justify-content:space-between; align-items:center; padding:30px 10px; gap:8px; overflow-x:auto;
+}
+.nn-layer{ display:flex; flex-direction:column; gap:18px; align-items:center; }
+.nn-neuron{
+  width:34px; height:34px; border-radius:50%; background:var(--surface-2); border:2px solid var(--border);
+  transition: all .3s var(--ease); cursor:pointer; position:relative; flex-shrink:0;
+}
+.nn-neuron.active{ background:var(--field-grad); border-color:transparent; box-shadow:0 0 16px var(--accent); transform:scale(1.15); }
+.nn-layer-label{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-dim); margin-top:8px; text-align:center; }
+
+/* ---------------- MODEL CARDS ---------------- */
+.model-card{
+  border:1px solid var(--border); border-radius:var(--r-lg); padding:22px; background:var(--surface);
+  transition:all .3s var(--ease); position:relative; overflow:hidden;
+}
+.model-card:hover{ border-color:var(--accent); transform:translateY(-6px); }
+.model-card .mc-badge{
+  display:inline-block; padding:4px 10px; border-radius:6px; font-family:var(--font-mono); font-size:.7rem;
+  background:var(--accent-soft); color:var(--accent); margin-bottom:10px; font-weight:700;
+}
+.model-card h4{ font-size:1.05rem; margin-bottom:6px; }
+.model-card p{ color:var(--text-dim); font-size:.85rem; line-height:1.6; }
+
+/* ---------------- AI CHAT-LIKE DEMO BOX ---------------- */
+.chat-demo{
+  border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; background:var(--surface);
+}
+.chat-demo-head{
+  padding:14px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;
+  font-weight:700; font-size:.9rem;
+}
+.chat-demo-body{ padding:18px; display:flex; flex-direction:column; gap:12px; min-height:160px; }
+.chat-bubble{
+  max-width:80%; padding:12px 16px; border-radius:14px; font-size:.88rem; line-height:1.5;
+  animation: fadeUp .4s var(--ease);
+}
+.chat-bubble.user{ align-self:flex-end; background:var(--field-grad); color:#0a0a0a; font-weight:600; }
+.chat-bubble.ai{ align-self:flex-start; background:var(--surface-2); border:1px solid var(--border); }
+.chat-input-row{ display:flex; gap:8px; padding:14px; border-top:1px solid var(--border); }
+.chat-input-row input{
+  flex:1; padding:10px 14px; border-radius:999px; border:1px solid var(--border);
+  background:var(--bg); color:var(--text); font-family:var(--font-body);
+}
+.chat-input-row button{
+  padding:10px 18px; border-radius:999px; background:var(--field-grad); color:#0a0a0a; font-weight:700;
+}
+
+/* ---------------- AI BRANCHES GRID (reuse topic-card pattern) ---------------- */
+.topic-card{
+  border:1px solid var(--border); border-radius:var(--r-md); padding:18px; cursor:pointer;
+  transition:all .25s var(--ease); background:var(--surface); text-align:center;
+}
+.topic-card:hover{ border-color:var(--accent); transform:translateY(-4px); background:var(--accent-soft); }
+.topic-card .tc-icon{ font-size:1.8rem; margin-bottom:8px; }
+.topic-card h5{ font-size:.85rem; font-weight:700; }
+
+/* ---------------- TIMELINE / GLOSSARY / QUIZ — reused styles ---------------- */
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{ content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--border); }
+.timeline-item{ position:relative; padding-bottom:28px; }
+.timeline-item::before{
+  content:''; position:absolute; left:-32px; top:4px; width:16px; height:16px; border-radius:50%;
+  background:var(--field-grad); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--accent);
+}
+.timeline-item .tl-year{ font-family:var(--font-mono); color:var(--accent); font-weight:700; font-size:.85rem; }
+.timeline-item h4{ font-size:1.02rem; margin:4px 0 6px; }
+.timeline-item p{ color:var(--text-dim); font-size:.88rem; line-height:1.6; }
+
+.accordion-item{ border:1px solid var(--border); border-radius:var(--r-md); margin-bottom:10px; overflow:hidden; }
+.accordion-head{ display:flex; justify-content:space-between; align-items:center; padding:16px 18px; cursor:pointer; font-weight:700; font-size:.95rem; transition:background .2s; }
+.accordion-head:hover{ background:var(--surface-2); }
+.accordion-head .acc-icon{ transition:transform .3s var(--ease); color:var(--accent); }
+.accordion-item.open .acc-icon{ transform:rotate(45deg); }
+.accordion-body{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+.accordion-item.open .accordion-body{ max-height:300px; }
+.accordion-body-inner{ padding:0 18px 18px; color:var(--text-dim); font-size:.9rem; line-height:1.7; }
+
+.quiz-box{ border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; background:var(--surface); }
+.quiz-progress{ height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:20px; }
+.quiz-progress-fill{ height:100%; background:var(--field-grad); transition:width .4s var(--ease); width:0%; }
+.quiz-question{ font-size:1.15rem; font-weight:700; margin-bottom:20px; }
+.quiz-options{ display:grid; gap:10px; }
+.quiz-option{ text-align:left; padding:14px 18px; border-radius:var(--r-md); border:1px solid var(--border); transition:all .2s var(--ease); font-size:.92rem; font-weight:600; }
+.quiz-option:hover{ border-color:var(--accent); background:var(--accent-soft); }
+.quiz-option.correct{ border-color:#16d3a0; background:rgba(22,211,160,.15); }
+.quiz-option.wrong{ border-color:#ff5c5c; background:rgba(255,92,92,.15); }
+.quiz-result{ text-align:center; padding:20px 0; }
+.quiz-result .score{ font-size:3rem; font-weight:800; font-family:var(--font-display); }
+
+.subnav{
+  display:flex; gap:8px; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid var(--border);
+  position:sticky; top:65px; z-index:90; background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(10px);
+}
+.subnav a{ font-size:.84rem; font-weight:700; padding:8px 16px; border-radius:999px; border:1px solid var(--border); transition:all .25s var(--ease); white-space:nowrap; }
+.subnav a:hover, .subnav a.active{ background:var(--field-grad); color:#0a0a0a; border-color:transparent; }
+
+.field-hero{ position:relative; padding:90px 0 70px; overflow:hidden; border-bottom:1px solid var(--border); }
+.field-hero .fh-bg{ position:absolute; inset:0; z-index:0; }
+.field-hero .fh-inner{ position:relative; z-index:1; }
+.field-tagline{ font-size:clamp(2.2rem,5.5vw,3.8rem); line-height:1.08; font-weight:800; margin-bottom:18px; font-family:var(--font-display); }
+.field-tagline .hl{ background: var(--field-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ---------------- AI CLASSIFIER GAME ---------------- */
+.classifier-game{ border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; background:var(--surface); }
+.classifier-item{
+  padding:20px; border-radius:var(--r-md); background:var(--surface-2); text-align:center; font-size:1.05rem;
+  font-weight:700; margin-bottom:16px; min-height:80px; display:flex; align-items:center; justify-content:center;
+}
+.classifier-buttons{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.classifier-buttons button{
+  padding:12px 24px; border-radius:999px; border:1px solid var(--border); font-weight:700; transition:all .2s var(--ease);
+}
+.classifier-buttons button:hover{ border-color:var(--accent); background:var(--accent-soft); }
+
+@media(max-width:880px){ .subnav{ top:0; } }

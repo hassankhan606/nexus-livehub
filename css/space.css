@@ -1,0 +1,114 @@
+/* ============================================================
+   SPACE — "COSMOS" THEME
+   Deep navy / orange, starfield, parallax planets, orbit rings
+   ============================================================ */
+
+.field-hero{ position:relative; padding:90px 0 70px; overflow:hidden; border-bottom:1px solid var(--border); }
+.field-hero .fh-bg{ position:absolute; inset:0; z-index:0; }
+.field-hero .fh-inner{ position:relative; z-index:1; }
+.field-tagline{ font-size:clamp(2.2rem,5.5vw,3.8rem); line-height:1.08; font-weight:800; margin-bottom:18px; font-family:var(--font-display); }
+.field-tagline .hl{ background: var(--field-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ---------------- STARFIELD ---------------- */
+.starfield{ position:absolute; inset:0; overflow:hidden; background: radial-gradient(ellipse at 70% 0%, var(--accent-soft), transparent 60%); }
+.star{
+  position:absolute; background:#fff; border-radius:50%; opacity:.8;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle{ 0%,100%{ opacity:.2; } 50%{ opacity:1; } }
+.cosmic-planet{
+  position:absolute; border-radius:50%; opacity:.5;
+  background: var(--field-grad); filter:blur(2px); animation: float 14s ease-in-out infinite;
+}
+.orbit-ring{
+  position:absolute; border:1px solid var(--border); border-radius:50%; opacity:.4;
+  animation: spin360 60s linear infinite;
+}
+
+/* ---------------- SOLAR SYSTEM EXPLORER ---------------- */
+.solar-system{
+  display:flex; align-items:center; overflow-x:auto; gap:28px; padding:40px 20px;
+  scroll-snap-type: x proximity;
+}
+.planet-orb{
+  flex-shrink:0; border-radius:50%; cursor:pointer; transition:all .3s var(--ease); position:relative;
+  display:flex; align-items:center; justify-content:center; scroll-snap-align:center;
+  box-shadow: inset -10px -10px 30px rgba(0,0,0,.4), 0 0 30px -10px currentColor;
+}
+.planet-orb:hover{ transform:scale(1.1) translateY(-6px); }
+.planet-orb .planet-label{
+  position:absolute; bottom:-28px; font-size:.75rem; font-weight:700; white-space:nowrap; color:var(--text);
+}
+
+/* ---------------- ISS MAP ---------------- */
+.iss-map{
+  position:relative; width:100%; aspect-ratio: 2/1; border-radius:var(--r-lg); overflow:hidden;
+  border:1px solid var(--border); background: var(--surface-2);
+}
+.iss-map img{ width:100%; height:100%; object-fit:cover; opacity:.6; }
+.iss-marker{
+  position:absolute; width:24px; height:24px; transform:translate(-50%,-50%);
+  font-size:1.4rem; filter:drop-shadow(0 0 8px var(--accent)); transition: left 1s linear, top 1s linear;
+  animation: pulseGlow 2s infinite;
+}
+
+/* ---------------- APOD CARD ---------------- */
+.apod-card{ border-radius:var(--r-xl); overflow:hidden; border:1px solid var(--border); background:var(--surface); }
+.apod-img{ width:100%; max-height:420px; object-fit:cover; display:block; }
+.apod-content{ padding:24px; }
+
+/* ---------------- LAUNCH CARDS ---------------- */
+.launch-card{
+  border:1px solid var(--border); border-radius:var(--r-md); padding:16px; background:var(--surface);
+  transition:all .25s var(--ease); display:flex; gap:14px; align-items:center;
+}
+.launch-card:hover{ border-color:var(--accent); transform:translateX(4px); }
+.launch-icon{
+  width:48px; height:48px; border-radius:12px; background:var(--field-grad); display:flex; align-items:center;
+  justify-content:center; font-size:1.4rem; flex-shrink:0;
+}
+
+/* ---------------- TOPIC GRID / SHARED COMPONENTS ---------------- */
+.topic-card{ border:1px solid var(--border); border-radius:var(--r-md); padding:18px; cursor:pointer; transition:all .25s var(--ease); background:var(--surface); text-align:center; }
+.topic-card:hover{ border-color:var(--accent); transform:translateY(-4px); background:var(--accent-soft); }
+.topic-card .tc-icon{ font-size:1.8rem; margin-bottom:8px; }
+.topic-card h5{ font-size:.85rem; font-weight:700; }
+
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{ content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--border); }
+.timeline-item{ position:relative; padding-bottom:28px; }
+.timeline-item::before{ content:''; position:absolute; left:-32px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--field-grad); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--accent); }
+.timeline-item .tl-year{ font-family:var(--font-mono); color:var(--accent); font-weight:700; font-size:.85rem; }
+.timeline-item h4{ font-size:1.02rem; margin:4px 0 6px; }
+.timeline-item p{ color:var(--text-dim); font-size:.88rem; line-height:1.6; }
+
+.accordion-item{ border:1px solid var(--border); border-radius:var(--r-md); margin-bottom:10px; overflow:hidden; }
+.accordion-head{ display:flex; justify-content:space-between; align-items:center; padding:16px 18px; cursor:pointer; font-weight:700; font-size:.95rem; transition:background .2s; }
+.accordion-head:hover{ background:var(--surface-2); }
+.accordion-head .acc-icon{ transition:transform .3s var(--ease); color:var(--accent); }
+.accordion-item.open .acc-icon{ transform:rotate(45deg); }
+.accordion-body{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+.accordion-item.open .accordion-body{ max-height:300px; }
+.accordion-body-inner{ padding:0 18px 18px; color:var(--text-dim); font-size:.9rem; line-height:1.7; }
+
+.quiz-box{ border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; background:var(--surface); }
+.quiz-progress{ height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:20px; }
+.quiz-progress-fill{ height:100%; background:var(--field-grad); transition:width .4s var(--ease); width:0%; }
+.quiz-question{ font-size:1.15rem; font-weight:700; margin-bottom:20px; }
+.quiz-options{ display:grid; gap:10px; }
+.quiz-option{ text-align:left; padding:14px 18px; border-radius:var(--r-md); border:1px solid var(--border); transition:all .2s var(--ease); font-size:.92rem; font-weight:600; }
+.quiz-option:hover{ border-color:var(--accent); background:var(--accent-soft); }
+.quiz-option.correct{ border-color:#16d3a0; background:rgba(22,211,160,.15); }
+.quiz-option.wrong{ border-color:#ff5c5c; background:rgba(255,92,92,.15); }
+.quiz-result{ text-align:center; padding:20px 0; }
+.quiz-result .score{ font-size:3rem; font-weight:800; font-family:var(--font-display); }
+
+.subnav{
+  display:flex; gap:8px; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid var(--border);
+  position:sticky; top:65px; z-index:90; background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(10px);
+}
+.subnav a{ font-size:.84rem; font-weight:700; padding:8px 16px; border-radius:999px; border:1px solid var(--border); transition:all .25s var(--ease); white-space:nowrap; }
+.subnav a:hover, .subnav a.active{ background:var(--field-grad); color:#0a0a0a; border-color:transparent; }
+
+@media(max-width:880px){ .subnav{ top:0; } }

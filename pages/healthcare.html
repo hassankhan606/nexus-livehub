@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-field="health">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare & Biotech — NEXUS Knowledge Hub</title>
+<meta name="description" content="Explore the human body, genomics, pharmaceuticals, clinical trials, and global health data — live.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/healthcare.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="internet-web.html">Internet & Web</a></li>
+    <li><a href="ai.html">AI</a></li>
+    <li><a href="healthcare.html" class="active">Healthcare & Biotech</a></li>
+    <li><a href="space.html">Space</a></li>
+    <li><a href="energy.html">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="field-hero">
+  <div class="fh-bg bio-bg">
+    <div class="cell-blob" style="width:300px;height:300px; top:-80px; right:5%;"></div>
+    <div class="cell-blob" style="width:240px;height:240px; bottom:-100px; left:10%; animation-delay:3s;"></div>
+  </div>
+  <div class="container fh-inner">
+    <div class="eyebrow reveal">🧬 World 3 of 5 · Healthcare & Biotech</div>
+    <h1 class="field-tagline reveal">The science of <span class="hl">staying alive — and thriving</span>.</h1>
+    <p class="reveal" style="max-width:680px; color:var(--text-dim); font-size:1.05rem; line-height:1.75;">
+      From the double helix in every one of your cells to the global supply chains that get medicines to hospitals,
+      healthcare and biotech sit at the intersection of biology, chemistry, data, and policy. Explore how the body works,
+      how drugs are developed and approved, real-time clinical trial data, and global public health statistics.
+    </p>
+    <div class="hero-actions reveal mt-3">
+      <a href="#vitals" class="btn btn-primary">Global Health Snapshot ↓</a>
+      <a href="#quiz" class="btn btn-ghost">Take the quiz 🎯</a>
+    </div>
+    <div class="mt-3 reveal">
+      <div class="dna-helix">
+        <div class="dna-strand" id="dnaStrand"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SUBNAV ===================== -->
+<nav class="subnav container scrollbar-thin">
+  <a href="#vitals">Global Vitals</a>
+  <a href="#systems">Body Systems</a>
+  <a href="#drug-lookup">Drug Lookup</a>
+  <a href="#trials">Clinical Trials</a>
+  <a href="#tools">Health Tools</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#timeline">History Timeline</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container mt-3">
+  <div class="med-disclaimer reveal">
+    ⚕️ <strong>Educational use only.</strong> Nothing on this page is medical advice. Always consult a licensed healthcare professional for medical concerns.
+  </div>
+</div>
+
+<!-- ===================== GLOBAL VITALS ===================== -->
+<section class="section" id="vitals">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Data</div>
+      <h2>Global Health Snapshot</h2>
+      <p>Live aggregate statistics from public health data APIs.</p>
+    </div>
+    <div class="grid grid-4" id="vitalsGrid">
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+    </div>
+    <div class="card reveal mt-3">
+      <h3 style="font-size:1.1rem;">🌍 Countries Comparison</h3>
+      <p class="text-dim mt-1" style="font-size:.88rem;">Top countries by total reported cases (cumulative, all-time) — illustrating how public health data is tracked globally.</p>
+      <div id="countryTable" class="mt-2" style="display:grid; gap:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BODY SYSTEMS ===================== -->
+<section class="section" id="systems" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Anatomy</div>
+      <h2>Explore the Human Body</h2>
+      <p>Click any system to read its live Wikipedia summary.</p>
+    </div>
+    <div class="grid grid-6" id="systemGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== DRUG LOOKUP ===================== -->
+<section class="section" id="drug-lookup">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pharmacology</div>
+      <h2>Drug Information Lookup</h2>
+      <p>Search any medication name to see real label data pulled live from the FDA's openFDA database.</p>
+    </div>
+    <div class="tool-box reveal" style="max-width:600px;">
+      <label>Drug name (e.g. ibuprofen, metformin, aspirin)</label>
+      <input type="text" id="drugInput" placeholder="Type a drug name..." onkeydown="if(event.key==='Enter') searchDrug()">
+      <button class="btn btn-primary btn-sm" onclick="searchDrug()">🔍 Search FDA Database</button>
+      <div id="drugResult" class="mt-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CLINICAL TRIALS ===================== -->
+<section class="section" id="trials" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Research</div>
+      <h2>Live Clinical Trials</h2>
+      <p>Search ongoing and completed clinical trials directly from ClinicalTrials.gov.</p>
+    </div>
+    <div class="flex gap-1 reveal mt-2" style="max-width:600px;">
+      <input type="text" id="trialInput" placeholder="e.g. diabetes, cancer, vaccine" style="flex:1; padding:12px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--surface); color:var(--text);" onkeydown="if(event.key==='Enter') searchTrials()">
+      <button class="btn btn-primary btn-sm" onclick="searchTrials()">Search</button>
+    </div>
+    <div id="trialsResults" class="mt-3" style="display:grid; gap:10px;"></div>
+  </div>
+</section>
+
+<!-- ===================== HEALTH TOOLS ===================== -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Hands-on</div>
+      <h2>Health Calculators</h2>
+      <p>General educational tools — not a substitute for professional medical advice.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="tool-box reveal">
+        <h3 style="font-size:1.05rem;" class="mt-1">⚖️ BMI Calculator</h3>
+        <label>Weight (kg)</label>
+        <input type="number" id="bmiWeight" value="70" min="1">
+        <label>Height (cm)</label>
+        <input type="number" id="bmiHeight" value="170" min="1">
+        <button class="btn btn-primary btn-sm" onclick="calcBMI()">Calculate BMI</button>
+        <div id="bmiResult" class="tool-result mt-2" style="display:none;"></div>
+      </div>
+
+      <div class="tool-box reveal">
+        <h3 style="font-size:1.05rem;" class="mt-1">💧 Daily Water Intake Estimator</h3>
+        <label>Body weight (kg)</label>
+        <input type="number" id="waterWeight" value="70" min="1">
+        <label>Activity level</label>
+        <select id="waterActivity">
+          <option value="1">Sedentary</option>
+          <option value="1.2">Moderately active</option>
+          <option value="1.4">Very active</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="calcWater()">Estimate</button>
+        <div id="waterResult" class="tool-result mt-2" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="section" id="glossary" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Speak the Language</div>
+      <h2>Glossary of Key Terms</h2>
+    </div>
+    <div id="glossaryList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">History</div>
+      <h2>Milestones in Medicine & Biotech</h2>
+    </div>
+    <div class="timeline" id="timelineList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section" id="quiz" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow center" style="justify-content:center;">Test Yourself</div>
+      <h2>Healthcare & Biotech Quiz</h2>
+      <p style="margin:0 auto;">5 questions. See how much you've absorbed.</p>
+    </div>
+    <div class="quiz-box reveal" style="max-width:640px; margin:0 auto;" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS — Healthcare & Biotech</h4>
+        <p style="max-width:240px;">Part of the NEXUS Knowledge Hub. Live data from openFDA, disease.sh & ClinicalTrials.gov.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Other Worlds</h4>
+        <a href="internet-web.html">Internet & Web</a>
+        <a href="ai.html">Artificial Intelligence</a>
+        <a href="space.html">Space</a>
+        <a href="energy.html">Energy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Your Library</h4>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub</span>
+      <a href="../index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/healthcare.js"></script>
+</body>
+</html>

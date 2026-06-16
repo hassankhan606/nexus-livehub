@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-field="ai">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence — NEXUS Knowledge Hub</title>
+<meta name="description" content="Explore machine learning, neural networks, AI ethics, and the latest AI research with live data.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/ai.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="internet-web.html">Internet & Web</a></li>
+    <li><a href="ai.html" class="active">AI</a></li>
+    <li><a href="healthcare.html">Healthcare & Biotech</a></li>
+    <li><a href="space.html">Space</a></li>
+    <li><a href="energy.html">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="field-hero">
+  <div class="fh-bg neural-bg" id="neuralBg"></div>
+  <div class="container fh-inner">
+    <div class="eyebrow reveal">🧠 World 2 of 5 · Artificial Intelligence</div>
+    <h1 class="field-tagline reveal">Machines that <span class="hl">learn, reason, and create</span>.</h1>
+    <p class="reveal" style="max-width:680px; color:var(--text-dim); font-size:1.05rem; line-height:1.75;">
+      From spam filters to self-driving cars to models that write code and art — AI is the science of getting
+      computers to perform tasks that once required human intelligence. Explore how neural networks "think,"
+      the major branches of AI research, live discussions from the AI community, and the ethical debates shaping its future.
+    </p>
+    <div class="hero-actions reveal mt-3">
+      <a href="#nn-explainer" class="btn btn-primary">See a Neural Network ↓</a>
+      <a href="#quiz" class="btn btn-ghost">Take the quiz 🎯</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SUBNAV ===================== -->
+<nav class="subnav container scrollbar-thin">
+  <a href="#nn-explainer">Neural Networks</a>
+  <a href="#branches">Branches of AI</a>
+  <a href="#live-pulse">Live Research</a>
+  <a href="#playground">AI Playground</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#timeline">History Timeline</a>
+  <a href="#ethics">Ethics</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- ===================== NEURAL NETWORK EXPLAINER ===================== -->
+<section class="section" id="nn-explainer">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Fundamentals</div>
+      <h2>How a neural network "thinks"</h2>
+      <p>A neural network is layers of simple math units (neurons) that pass signals forward, each layer detecting more complex patterns. Click "Activate" to simulate a forward pass.</p>
+    </div>
+    <div class="card reveal mt-2">
+      <div class="nn-diagram" id="nnDiagram"></div>
+      <div class="center mt-2">
+        <button class="btn btn-primary btn-sm" onclick="activateNN()">⚡ Activate Forward Pass</button>
+      </div>
+      <div class="grid grid-3 mt-3">
+        <div>
+          <div class="tag">Input Layer</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Receives raw data — pixels of an image, words in a sentence, or numbers in a spreadsheet.</p>
+        </div>
+        <div>
+          <div class="tag">Hidden Layers</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Each neuron applies weights, a bias, and an activation function — combining signals into new patterns.</p>
+        </div>
+        <div>
+          <div class="tag">Output Layer</div>
+          <p class="text-dim mt-1" style="font-size:.85rem;">Produces the final prediction — a class label, a number, or the next word in a sentence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRANCHES OF AI ===================== -->
+<section class="section" id="branches" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Landscape</div>
+      <h2>Branches of AI</h2>
+      <p>Click any branch to read its live Wikipedia summary.</p>
+    </div>
+    <div class="grid grid-6" id="branchGrid"></div>
+
+    <div class="grid grid-3 mt-4">
+      <div class="model-card reveal">
+        <span class="mc-badge">SUPERVISED</span>
+        <h4>Learning from labeled examples</h4>
+        <p>The model is shown inputs paired with correct answers (e.g., photos labeled "cat" or "dog") until it can generalize to new examples.</p>
+      </div>
+      <div class="model-card reveal">
+        <span class="mc-badge">UNSUPERVISED</span>
+        <h4>Finding hidden patterns</h4>
+        <p>The model explores unlabeled data to find structure — like grouping similar customers together without being told the groups in advance.</p>
+      </div>
+      <div class="model-card reveal">
+        <span class="mc-badge">REINFORCEMENT</span>
+        <h4>Learning by trial and reward</h4>
+        <p>An agent takes actions in an environment and learns which behaviors lead to rewards — the basis for game-playing AIs and robotics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIVE RESEARCH ===================== -->
+<section class="section" id="live-pulse">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live from the Field</div>
+      <h2>What the AI world is talking about</h2>
+      <p>Live AI-related discussions from Hacker News and the latest research papers from arXiv.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="flex-between">
+          <h3 style="font-size:1.1rem;">💬 AI Discussions — Hacker News</h3>
+          <button class="btn btn-ghost btn-sm" onclick="loadAIDiscussions()">↻ Refresh</button>
+        </div>
+        <div id="aiDiscussions" class="mt-2" style="display:grid; gap:10px;">
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-card"></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="flex-between">
+          <h3 style="font-size:1.1rem;">📄 Latest AI Research — arXiv</h3>
+          <button class="btn btn-ghost btn-sm" onclick="loadArxivPapers()">↻ Refresh</button>
+        </div>
+        <div id="arxivFeed" class="mt-2" style="display:grid; gap:10px;">
+          <div class="skeleton skel-card"></div>
+          <div class="skeleton skel-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI PLAYGROUND ===================== -->
+<section class="section" id="playground" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Try It Yourself</div>
+      <h2>AI Playground</h2>
+      <p>Two small interactive games that demonstrate core AI concepts — no models, just intuition-builders.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="classifier-game reveal">
+        <h3 style="font-size:1.05rem;">🤖 Human or AI-Generated?</h3>
+        <p class="text-dim mt-1" style="font-size:.85rem; margin-bottom:14px;">A simplified guessing game — read the short text and guess its likely source. (Educational example, not a real detector.)</p>
+        <div class="classifier-item" id="classifierText">Loading...</div>
+        <div class="classifier-buttons">
+          <button onclick="classifierGuess('human')">🧑 Human-written</button>
+          <button onclick="classifierGuess('ai')">🤖 AI-generated</button>
+        </div>
+        <p id="classifierResult" class="text-dim mt-2 center" style="font-size:.85rem; min-height:20px;"></p>
+        <div class="center mt-1"><button class="btn btn-ghost btn-sm" onclick="nextClassifierItem()">Next example →</button></div>
+      </div>
+
+      <div class="chat-demo reveal">
+        <div class="chat-demo-head"><span>🧠</span> Concept Explainer Bot</div>
+        <div class="chat-demo-body" id="chatBody">
+          <div class="chat-bubble ai">Ask me to explain any AI term — like "overfitting", "transformer", or "gradient descent" — and I'll pull a quick definition from our glossary + Wikipedia.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="e.g. What is overfitting?" onkeydown="if(event.key==='Enter') sendChat()">
+          <button onclick="sendChat()">Ask</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="section" id="glossary">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Speak the Language</div>
+      <h2>Glossary of Key Terms</h2>
+    </div>
+    <div id="glossaryList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" id="timeline" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">History</div>
+      <h2>Evolution of Artificial Intelligence</h2>
+    </div>
+    <div class="timeline" id="timelineList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== ETHICS ===================== -->
+<section class="section" id="ethics">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Hard Questions</div>
+      <h2>AI Ethics & Society</h2>
+      <p>AI's power comes with real tradeoffs. These are some of the most active debates — explore both sides.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">⚖️ Bias & Fairness</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">AI models can inherit and amplify biases present in their training data, affecting hiring, lending, and policing decisions.</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">💼 Jobs & Automation</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">AI may automate many tasks, raising questions about job displacement versus new kinds of work it could create.</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">🔍 Transparency</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">Many advanced models are "black boxes" — understanding why they made a decision is an active research area (explainable AI).</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">🛡️ Safety & Alignment</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">As AI systems become more capable, researchers work to ensure their goals stay aligned with human values and intentions.</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">🌍 Environmental Cost</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">Training large models consumes significant energy and water, prompting research into more efficient architectures.</p>
+      </div>
+      <div class="card reveal">
+        <h4 style="font-size:1rem;">📜 Regulation</h4>
+        <p class="text-dim mt-1" style="font-size:.88rem;">Governments worldwide are drafting AI-specific laws covering safety testing, copyright, and deployment of high-risk systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section" id="quiz" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow center" style="justify-content:center;">Test Yourself</div>
+      <h2>AI Quiz</h2>
+      <p style="margin:0 auto;">5 questions. See how much you've absorbed.</p>
+    </div>
+    <div class="quiz-box reveal" style="max-width:640px; margin:0 auto;" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS — Artificial Intelligence</h4>
+        <p style="max-width:240px;">Part of the NEXUS Knowledge Hub. Live data from Hacker News & arXiv.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Other Worlds</h4>
+        <a href="internet-web.html">Internet & Web</a>
+        <a href="healthcare.html">Healthcare & Biotech</a>
+        <a href="space.html">Space</a>
+        <a href="energy.html">Energy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Your Library</h4>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub</span>
+      <a href="../index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/ai.js"></script>
+</body>
+</html>

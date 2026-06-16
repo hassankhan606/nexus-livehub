@@ -1,0 +1,105 @@
+/* ============================================================
+   ENERGY — "GRID" THEME
+   Amber / electric blue, flowing power lines, pulsing grid
+   ============================================================ */
+
+.field-hero{ position:relative; padding:90px 0 70px; overflow:hidden; border-bottom:1px solid var(--border); }
+.field-hero .fh-bg{ position:absolute; inset:0; z-index:0; }
+.field-hero .fh-inner{ position:relative; z-index:1; }
+.field-tagline{ font-size:clamp(2.2rem,5.5vw,3.8rem); line-height:1.08; font-weight:800; margin-bottom:18px; font-family:var(--font-display); }
+.field-tagline .hl{ background: var(--field-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* ---------------- GRID BACKGROUND ---------------- */
+.energy-bg{ position:absolute; inset:0; overflow:hidden; background: radial-gradient(ellipse at 80% 10%, var(--accent-soft), transparent 60%); }
+.power-line{
+  position:absolute; height:2px; background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.3; animation: powerFlow 3s linear infinite;
+}
+@keyframes powerFlow{ 0%{ opacity:0; transform:scaleX(.7);} 50%{opacity:.6; transform:scaleX(1);} 100%{opacity:0; transform:scaleX(.7);} }
+.energy-orb{
+  position:absolute; border-radius:50%; opacity:.35; background:var(--field-grad); filter:blur(50px);
+  animation: float 10s ease-in-out infinite;
+}
+
+/* ---------------- ENERGY MIX BARS ---------------- */
+.mix-bar-row{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.mix-bar-label{ width:120px; font-size:.85rem; font-weight:700; flex-shrink:0; }
+.mix-bar-track{ flex:1; height:14px; border-radius:999px; background:var(--surface-2); overflow:hidden; }
+.mix-bar-fill{ height:100%; border-radius:999px; background:var(--field-grad); transition:width 1s var(--ease); width:0%; }
+.mix-bar-value{ width:50px; text-align:right; font-family:var(--font-mono); font-size:.8rem; color:var(--text-dim); flex-shrink:0; }
+
+/* ---------------- CARBON GAUGE ---------------- */
+.gauge-wrap{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+.gauge{ position:relative; width:180px; height:180px; }
+.gauge-bg{
+  width:180px; height:180px; border-radius:50%; box-sizing:border-box; position:absolute; top:0;
+  background: var(--surface-2);
+}
+.gauge-fill{
+  width:180px; height:180px; border-radius:50%; box-sizing:border-box; position:absolute; top:0;
+  background: conic-gradient(var(--accent) calc(var(--pct, 0) * 1%), transparent 0);
+  transition: background 1.2s var(--ease);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 18px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 18px));
+}
+.gauge-value{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:1.6rem; font-weight:800; font-family:var(--font-display);
+}
+
+/* ---------------- SHARED COMPONENTS (topic cards, timeline, glossary, quiz) ---------------- */
+.topic-card{ border:1px solid var(--border); border-radius:var(--r-md); padding:18px; cursor:pointer; transition:all .25s var(--ease); background:var(--surface); text-align:center; }
+.topic-card:hover{ border-color:var(--accent); transform:translateY(-4px); background:var(--accent-soft); }
+.topic-card .tc-icon{ font-size:1.8rem; margin-bottom:8px; }
+.topic-card h5{ font-size:.85rem; font-weight:700; }
+
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{ content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--border); }
+.timeline-item{ position:relative; padding-bottom:28px; }
+.timeline-item::before{ content:''; position:absolute; left:-32px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--field-grad); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--accent); }
+.timeline-item .tl-year{ font-family:var(--font-mono); color:var(--accent); font-weight:700; font-size:.85rem; }
+.timeline-item h4{ font-size:1.02rem; margin:4px 0 6px; }
+.timeline-item p{ color:var(--text-dim); font-size:.88rem; line-height:1.6; }
+
+.accordion-item{ border:1px solid var(--border); border-radius:var(--r-md); margin-bottom:10px; overflow:hidden; }
+.accordion-head{ display:flex; justify-content:space-between; align-items:center; padding:16px 18px; cursor:pointer; font-weight:700; font-size:.95rem; transition:background .2s; }
+.accordion-head:hover{ background:var(--surface-2); }
+.accordion-head .acc-icon{ transition:transform .3s var(--ease); color:var(--accent); }
+.accordion-item.open .acc-icon{ transform:rotate(45deg); }
+.accordion-body{ max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+.accordion-item.open .accordion-body{ max-height:300px; }
+.accordion-body-inner{ padding:0 18px 18px; color:var(--text-dim); font-size:.9rem; line-height:1.7; }
+
+.quiz-box{ border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; background:var(--surface); }
+.quiz-progress{ height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin-bottom:20px; }
+.quiz-progress-fill{ height:100%; background:var(--field-grad); transition:width .4s var(--ease); width:0%; }
+.quiz-question{ font-size:1.15rem; font-weight:700; margin-bottom:20px; }
+.quiz-options{ display:grid; gap:10px; }
+.quiz-option{ text-align:left; padding:14px 18px; border-radius:var(--r-md); border:1px solid var(--border); transition:all .2s var(--ease); font-size:.92rem; font-weight:600; }
+.quiz-option:hover{ border-color:var(--accent); background:var(--accent-soft); }
+.quiz-option.correct{ border-color:#16d3a0; background:rgba(22,211,160,.15); }
+.quiz-option.wrong{ border-color:#ff5c5c; background:rgba(255,92,92,.15); }
+.quiz-result{ text-align:center; padding:20px 0; }
+.quiz-result .score{ font-size:3rem; font-weight:800; font-family:var(--font-display); }
+
+.tool-box{ border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; background:var(--surface); }
+.tool-box label{ display:block; font-size:.82rem; font-weight:700; margin-bottom:6px; color:var(--text-dim); }
+.tool-box input, .tool-box select{
+  width:100%; padding:12px 14px; border-radius:var(--r-sm); border:1px solid var(--border);
+  background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:.95rem; margin-bottom:14px;
+}
+.tool-box input:focus, .tool-box select:focus{ border-color:var(--accent); }
+.tool-result{ padding:16px; border-radius:var(--r-md); background:var(--accent-soft); font-size:.88rem; line-height:1.7; }
+
+.feed-item{ display:flex; gap:14px; padding:16px; border-radius:var(--r-md); border:1px solid var(--border); transition:all .25s var(--ease); background:var(--surface); }
+.feed-meta{ font-size:.78rem; color:var(--text-dim); display:flex; gap:10px; flex-wrap:wrap; }
+
+.subnav{
+  display:flex; gap:8px; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid var(--border);
+  position:sticky; top:65px; z-index:90; background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(10px);
+}
+.subnav a{ font-size:.84rem; font-weight:700; padding:8px 16px; border-radius:999px; border:1px solid var(--border); transition:all .25s var(--ease); white-space:nowrap; }
+.subnav a:hover, .subnav a.active{ background:var(--field-grad); color:#0a0a0a; border-color:transparent; }
+
+@media(max-width:880px){ .subnav{ top:0; } }

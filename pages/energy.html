@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-field="energy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy — NEXUS Knowledge Hub</title>
+<meta name="description" content="Explore renewable energy, the power grid, carbon intensity, and the global energy transition with live data.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/energy.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="internet-web.html">Internet & Web</a></li>
+    <li><a href="ai.html">AI</a></li>
+    <li><a href="healthcare.html">Healthcare & Biotech</a></li>
+    <li><a href="space.html">Space</a></li>
+    <li><a href="energy.html" class="active">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="field-hero">
+  <div class="fh-bg energy-bg" id="energyBg"></div>
+  <div class="container fh-inner">
+    <div class="eyebrow reveal">⚡ World 5 of 5 · Energy</div>
+    <h1 class="field-tagline reveal">The grid that <span class="hl">never sleeps</span>.</h1>
+    <p class="reveal" style="max-width:680px; color:var(--text-dim); font-size:1.05rem; line-height:1.75;">
+      Every device, server, hospital, and city runs on energy that has to be generated, transported, and balanced
+      in real time — every second of every day. This world explores how electricity grids work, the shift toward
+      renewables, nuclear power, batteries, and live carbon intensity data showing how "clean" the grid is right now.
+    </p>
+    <div class="hero-actions reveal mt-3">
+      <a href="#carbon" class="btn btn-primary">See Live Grid Data ↓</a>
+      <a href="#quiz" class="btn btn-ghost">Take the quiz 🎯</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SUBNAV ===================== -->
+<nav class="subnav container scrollbar-thin">
+  <a href="#carbon">Live Grid Carbon</a>
+  <a href="#sources">Energy Sources</a>
+  <a href="#solar">Solar Potential Tool</a>
+  <a href="#world-data">World Energy Data</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#timeline">History Timeline</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- ===================== LIVE CARBON INTENSITY ===================== -->
+<section class="section" id="carbon">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Data · UK National Grid</div>
+      <h2>How clean is the grid right now?</h2>
+      <p>Carbon intensity measures grams of CO₂ produced per kWh of electricity. Lower is cleaner. This data updates every 30 minutes from the UK's official Carbon Intensity API.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card reveal center">
+        <h3 style="font-size:1.05rem;">Current Carbon Intensity</h3>
+        <div class="gauge-wrap mt-2">
+          <div class="gauge">
+            <div class="gauge-bg"></div>
+            <div class="gauge-fill" id="gaugeFill"></div>
+            <div class="gauge-value" id="gaugeValue">—</div>
+          </div>
+          <div class="tag" id="gaugeIndex">Loading...</div>
+        </div>
+        <p class="text-dim mt-2" style="font-size:.8rem;">gCO₂ per kWh · UK National Grid</p>
+      </div>
+      <div class="card reveal">
+        <h3 style="font-size:1.05rem;">📊 Generation Mix (Live)</h3>
+        <div id="genMix" class="mt-2">
+          <div class="skeleton skel-line w80"></div>
+          <div class="skeleton skel-line w60"></div>
+          <div class="skeleton skel-line w40"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ENERGY SOURCES ===================== -->
+<section class="section" id="sources" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Landscape</div>
+      <h2>Energy Sources Explained</h2>
+      <p>Click any source to read its live Wikipedia summary.</p>
+    </div>
+    <div class="grid grid-6" id="sourceGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== SOLAR POTENTIAL TOOL ===================== -->
+<section class="section" id="solar">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Hands-on · Live Weather Data</div>
+      <h2>Solar Potential Estimator</h2>
+      <p>Get a rough estimate of solar energy potential for any location, using live weather data.</p>
+    </div>
+    <div class="tool-box reveal" style="max-width:600px;">
+      <label>Latitude</label>
+      <input type="number" id="solarLat" value="29.4" step="0.01" placeholder="e.g. 29.40">
+      <label>Longitude</label>
+      <input type="number" id="solarLon" value="73.0" step="0.01" placeholder="e.g. 73.0">
+      <button class="btn btn-primary btn-sm" onclick="getSolarPotential()">☀️ Estimate Solar Potential</button>
+      <p class="text-dim mt-1" style="font-size:.78rem;">Default coordinates are pre-filled for Bahawalnagar, Pakistan — change them for any location.</p>
+      <div id="solarResult" class="mt-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WORLD ENERGY DATA ===================== -->
+<section class="section" id="world-data" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Data · World Bank</div>
+      <h2>Global Electricity Access</h2>
+      <p>Percentage of population with access to electricity — live data from the World Bank Open Data API.</p>
+    </div>
+    <div id="worldBankData" class="grid grid-4">
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="section" id="glossary">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Speak the Language</div>
+      <h2>Glossary of Key Terms</h2>
+    </div>
+    <div id="glossaryList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" id="timeline" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">History</div>
+      <h2>Milestones in Energy</h2>
+    </div>
+    <div class="timeline" id="timelineList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow center" style="justify-content:center;">Test Yourself</div>
+      <h2>Energy Quiz</h2>
+      <p style="margin:0 auto;">5 questions. See how much you've absorbed.</p>
+    </div>
+    <div class="quiz-box reveal" style="max-width:640px; margin:0 auto;" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS — Energy</h4>
+        <p style="max-width:240px;">Part of the NEXUS Knowledge Hub. Live data from Carbon Intensity API, Open-Meteo & World Bank.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Other Worlds</h4>
+        <a href="internet-web.html">Internet & Web</a>
+        <a href="ai.html">Artificial Intelligence</a>
+        <a href="healthcare.html">Healthcare & Biotech</a>
+        <a href="space.html">Space</a>
+      </div>
+      <div class="footer-col">
+        <h4>Your Library</h4>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub</span>
+      <a href="../index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/energy.js"></script>
+</body>
+</html>

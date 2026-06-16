@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-field="space">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space — NEXUS Knowledge Hub</title>
+<meta name="description" content="Explore the solar system, live ISS tracking, NASA's picture of the day, rocket launches, and astronomy fundamentals.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/space.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand">
+    <span class="logo-mark">N</span>
+    <span class="brand-text">NEXUS<span>.</span></span>
+  </a>
+  <button class="hamburger icon-btn">☰</button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="internet-web.html">Internet & Web</a></li>
+    <li><a href="ai.html">AI</a></li>
+    <li><a href="healthcare.html">Healthcare & Biotech</a></li>
+    <li><a href="space.html" class="active">Space</a></li>
+    <li><a href="energy.html">Energy</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search any topic...">
+      <div id="globalSearchResults" class="search-results scrollbar-thin"></div>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="field-hero">
+  <div class="fh-bg starfield" id="starfield"></div>
+  <div class="container fh-inner">
+    <div class="eyebrow reveal">🚀 World 4 of 5 · Space</div>
+    <h1 class="field-tagline reveal">From our backyard to the <span class="hl">edge of the observable universe</span>.</h1>
+    <p class="reveal" style="max-width:680px; color:var(--text-dim); font-size:1.05rem; line-height:1.75;">
+      Right now, a space station the size of a football field is orbiting Earth at 28,000 km/h, a rover is driving
+      across Mars, and telescopes are capturing light that left its source billions of years ago. This world brings
+      that universe to your screen — live ISS tracking, NASA's daily astronomy image, upcoming rocket launches, and
+      an interactive tour of the solar system.
+    </p>
+    <div class="hero-actions reveal mt-3">
+      <a href="#solar-system" class="btn btn-primary">Tour the Solar System ↓</a>
+      <a href="#quiz" class="btn btn-ghost">Take the quiz 🎯</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SUBNAV ===================== -->
+<nav class="subnav container scrollbar-thin">
+  <a href="#solar-system">Solar System</a>
+  <a href="#iss">ISS Live Tracker</a>
+  <a href="#apod">Picture of the Day</a>
+  <a href="#launches">Upcoming Launches</a>
+  <a href="#explorer">Topic Explorer</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#timeline">History Timeline</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- ===================== SOLAR SYSTEM ===================== -->
+<section class="section" id="solar-system">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Data</div>
+      <h2>Tour the Solar System</h2>
+      <p>Real planetary data from the Solar System OpenData API. Click a planet to learn more.</p>
+    </div>
+    <div class="card reveal">
+      <div class="solar-system scrollbar-thin" id="solarSystem">
+        <div class="skeleton skel-card" style="width:100%;"></div>
+      </div>
+    </div>
+    <div id="planetDetail" class="card reveal mt-2" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ===================== ISS TRACKER ===================== -->
+<section class="section" id="iss" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Tracking</div>
+      <h2>Where is the ISS right now?</h2>
+      <p>The International Space Station orbits Earth roughly every 90 minutes. This map updates with its live position.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal" style="grid-column:span 2;">
+        <div class="iss-map">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg" alt="World map" loading="lazy">
+          <div class="iss-marker" id="issMarker" style="left:50%; top:50%;">🛰️</div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 style="font-size:1.05rem;">📍 Current Position</h3>
+        <div id="issCoords" class="mt-2"><div class="skeleton skel-line w80"></div><div class="skeleton skel-line w60"></div></div>
+        <h3 style="font-size:1.05rem;" class="mt-3">👨‍🚀 People in Space</h3>
+        <div id="astroList" class="mt-2"><div class="skeleton skel-line w80"></div></div>
+        <button class="btn btn-ghost btn-sm mt-2" onclick="loadISS()">↻ Refresh</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APOD ===================== -->
+<section class="section" id="apod">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">NASA</div>
+      <h2>Astronomy Picture of the Day</h2>
+      <p>A new image or photograph of our fascinating universe, with an explanation written by astronomers.</p>
+    </div>
+    <div class="apod-card reveal" id="apodCard">
+      <div class="skeleton skel-card" style="height:300px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAUNCHES ===================== -->
+<section class="section" id="launches" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live Data</div>
+      <h2>Upcoming Rocket Launches</h2>
+      <p>Live data from The Space Devs' Launch Library.</p>
+    </div>
+    <div id="launchList" style="display:grid; gap:10px;">
+      <div class="skeleton skel-card"></div>
+      <div class="skeleton skel-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOPIC EXPLORER ===================== -->
+<section class="section" id="explorer">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dive Deeper</div>
+      <h2>Topic Explorer</h2>
+      <p>Click any topic to read its live Wikipedia summary.</p>
+    </div>
+    <div class="grid grid-6" id="topicGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="section" id="glossary" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Speak the Language</div>
+      <h2>Glossary of Key Terms</h2>
+    </div>
+    <div id="glossaryList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">History</div>
+      <h2>Milestones in Space Exploration</h2>
+    </div>
+    <div class="timeline" id="timelineList" style="max-width:760px;"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="section" id="quiz" style="background:var(--surface-2);">
+  <div class="container">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow center" style="justify-content:center;">Test Yourself</div>
+      <h2>Space Quiz</h2>
+      <p style="margin:0 auto;">5 questions. See how much you've absorbed.</p>
+    </div>
+    <div class="quiz-box reveal" style="max-width:640px; margin:0 auto;" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NEXUS — Space</h4>
+        <p style="max-width:240px;">Part of the NEXUS Knowledge Hub. Live data from NASA, Open Notify, Launch Library & Solar System OpenData.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Other Worlds</h4>
+        <a href="internet-web.html">Internet & Web</a>
+        <a href="ai.html">Artificial Intelligence</a>
+        <a href="healthcare.html">Healthcare & Biotech</a>
+        <a href="energy.html">Energy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Your Library</h4>
+        <div id="bookmarkList"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXUS Knowledge Hub</span>
+      <a href="../index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/space.js"></script>
+</body>
+</html>
